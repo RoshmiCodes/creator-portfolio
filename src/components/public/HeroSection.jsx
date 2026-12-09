@@ -189,8 +189,12 @@ export default function HeroSection({ profile }) {
             </div>
           </div>
 
-          {/* Right Editorial Copy */}
-          <div className="hero-copy">
+          {/* Right Editorial Copy with Faded Background Logo Watermark */}
+          <div className="hero-copy hero-copy-watermark-host">
+            <div className="hero-logo-watermark" aria-hidden="true">
+              <img src="/logo.png" alt="" />
+            </div>
+
             <div className="eyebrow-pill hero-copy__handle hero-animate">
               <Sparkles size={14} />
               <span>{profile?.handle || '@creatorhandle'} &bull; UGC Creator</span>
