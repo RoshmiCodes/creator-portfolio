@@ -1,4 +1,5 @@
 // src/components/admin/AdminLayout.jsx
+import { useEffect, useRef } from 'react';
 import {
   Camera,
   ExternalLink,
@@ -27,6 +28,20 @@ export default function AdminLayout({
   onSignOut,
   children,
 }) {
+  const tabRefs = useRef({});
+
+  // Keep the active pill centered inside the mobile horizontal dock
+  useEffect(() => {
+    const activeEl = tabRefs.current[activeTab];
+    if (activeEl && typeof activeEl.scrollIntoView === 'function') {
+      activeEl.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }, [activeTab]);
+
   return (
     <div className="admin-shell">
       <header className="admin-topbar">
@@ -34,8 +49,8 @@ export default function AdminLayout({
           <div className="admin-brand">
             <span className="admin-brand__title">Creator Studio</span>
             <span className="admin-role-pill">
-              <ShieldCheck size={13} />
-              {adminRole || 'Admin'}
+              <ShieldCheck size={12} />
+              <span>{adminRole || 'Admin'}</span>
             </span>
           </div>
 
@@ -44,17 +59,23 @@ export default function AdminLayout({
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="admin-btn admin-btn--ghost"
+              className="admin-btn admin-btn--ghost admin-topbar__action-btn"
+              aria-label="View Live Site"
+              title="View Live Site"
             >
-              View Live Site <ExternalLink size={14} />
+              <span className="admin-topbar__btn-label">View Live Site</span>
+              <ExternalLink size={15} />
             </a>
 
             <button
               type="button"
-              className="admin-btn admin-btn--ghost"
+              className="admin-btn admin-btn--ghost admin-topbar__action-btn"
               onClick={onSignOut}
+              aria-label="Sign Out"
+              title="Sign Out"
             >
-              <LogOut size={14} /> Sign Out
+              <LogOut size={15} />
+              <span className="admin-topbar__btn-label">Sign Out</span>
             </button>
           </div>
         </div>
@@ -67,11 +88,14 @@ export default function AdminLayout({
             return (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[tab.id] = el;
+                }}
                 type="button"
                 className={`admin-tab ${activeTab === tab.id ? 'is-active' : ''}`}
                 onClick={() => onTabChange(tab.id)}
               >
-                <Icon size={16} />
+                <Icon size={15} />
                 <span>{tab.label}</span>
                 {tab.id === 'enquiries' && unreadCount > 0 && (
                   <span className="admin-tab__badge">{unreadCount}</span>
