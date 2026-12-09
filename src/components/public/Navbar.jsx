@@ -165,8 +165,14 @@ export default function Navbar({ profile }) {
     >
       <header className="site-nav">
         <div className="container site-nav__inner">
-          {/* Brand Lockup */}
+          {/* Brand Lockup with Circular Logo */}
           <a href="#top" className="site-nav__brand" onClick={closeMenu}>
+            <img
+              src="/logo.png"
+              alt=""
+              aria-hidden="true"
+              className="site-nav__logo"
+            />
             <span className="site-nav__name">
               {brandName}
               <span className="site-nav__dot" aria-hidden="true" />
