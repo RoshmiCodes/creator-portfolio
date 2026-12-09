@@ -1,8 +1,8 @@
 // src/components/admin/AdminLayout.jsx
 import { useEffect, useRef } from 'react';
 import {
+  ArrowUpRight,
   Camera,
-  ExternalLink,
   Film,
   Inbox,
   LogOut,
@@ -47,11 +47,19 @@ export default function AdminLayout({
       <header className="admin-topbar">
         <div className="admin-topbar__inner">
           <div className="admin-brand">
-            <span className="admin-brand__title">Creator Studio</span>
-            <span className="admin-role-pill">
-              <ShieldCheck size={12} />
-              <span>{adminRole || 'Admin'}</span>
-            </span>
+            <img
+              src="/logo.png"
+              alt=""
+              aria-hidden="true"
+              className="admin-brand__logo"
+            />
+            <div className="admin-brand__meta">
+              <span className="admin-brand__title">Creator Studio</span>
+              <span className="admin-role-pill">
+                <ShieldCheck size={11} strokeWidth={2.3} />
+                <span>{adminRole || 'Admin'}</span>
+              </span>
+            </div>
           </div>
 
           <div className="admin-topbar__actions">
@@ -59,23 +67,24 @@ export default function AdminLayout({
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="admin-btn admin-btn--ghost admin-topbar__action-btn"
+              className="admin-btn admin-btn--ghost admin-topbar__action-btn admin-topbar__action-btn--live"
               aria-label="View Live Site"
               title="View Live Site"
             >
-              <span className="admin-topbar__btn-label">View Live Site</span>
-              <ExternalLink size={15} />
+              <span className="admin-topbar__live-full">View Live Site</span>
+              <span className="admin-topbar__live-short">Live</span>
+              <ArrowUpRight size={15} strokeWidth={2.2} />
             </a>
 
             <button
               type="button"
-              className="admin-btn admin-btn--ghost admin-topbar__action-btn"
+              className="admin-btn admin-btn--ghost admin-topbar__action-btn admin-topbar__action-btn--signout"
               onClick={onSignOut}
               aria-label="Sign Out"
               title="Sign Out"
             >
-              <LogOut size={15} />
-              <span className="admin-topbar__btn-label">Sign Out</span>
+              <LogOut size={15} strokeWidth={2.1} />
+              <span className="admin-topbar__signout-label">Sign Out</span>
             </button>
           </div>
         </div>
