@@ -111,7 +111,7 @@ export default function AdminPage() {
     // Service Package Form
     const [serviceDraft, setServiceDraft] = useState(null);
 
-    // Unified Steady Delete Confirmation State: { type: 'stat' | 'reel' | 'collab' | 'service' | 'enquiry', id: string | number }
+    // Unified Steady Delete Confirmation State
     const [pendingDelete, setPendingDelete] = useState(null);
     const [deletingKey, setDeletingKey] = useState(null);
 
@@ -240,7 +240,7 @@ export default function AdminPage() {
         }
     }, [authState.session, loadWorkspaceData]);
 
-    // Auth Handlers (Supports 'tiya', 'rosh', or full email)
+    // Auth Handlers
     const handleLogin = async (e) => {
         e.preventDefault();
         if (!supabase) return;
@@ -914,7 +914,7 @@ export default function AdminPage() {
                         </div>
                     </div>
 
-                    {/* Key Performance Stats (Max 4) */}
+                    {/* Key Performance Stats (Max 4) — Side-by-Side Metric Pairs */}
                     <div className="admin-card">
                         <div className="admin-card__header">
                             <div>
@@ -944,6 +944,14 @@ export default function AdminPage() {
                             </button>
                         </div>
 
+                        {profile.stats.length > 0 && (
+                            <div className="admin-metric-headings" aria-hidden="true">
+                                <span>Number</span>
+                                <span>Caption / Label</span>
+                                <span />
+                            </div>
+                        )}
+
                         <div className="admin-stack">
                             {profile.stats.map((stat, idx) => {
                                 const isConfirming =
@@ -951,11 +959,12 @@ export default function AdminPage() {
 
                                 return (
                                     <div key={`stat-${idx}`} className="admin-stat-row">
-                                        <div className="admin-grid-2">
+                                        <div className="admin-metric-pair">
                                             <input
                                                 type="text"
-                                                className="admin-input"
-                                                placeholder="Metric Value (e.g. 2.4M+)"
+                                                className="admin-input admin-metric-pair__val"
+                                                placeholder="200K+"
+                                                aria-label={`Metric ${idx + 1} number`}
                                                 value={stat.value || ''}
                                                 onChange={(e) => {
                                                     const next = [...profile.stats];
@@ -963,31 +972,31 @@ export default function AdminPage() {
                                                     setProfile({ ...profile, stats: next });
                                                 }}
                                             />
-                                            <div style={{ display: 'flex', gap: '0.5rem' }}>
-                                                <input
-                                                    type="text"
-                                                    className="admin-input"
-                                                    placeholder="Label (e.g. Total Organic Views)"
-                                                    value={stat.label || ''}
-                                                    onChange={(e) => {
-                                                        const next = [...profile.stats];
-                                                        next[idx] = { ...next[idx], label: e.target.value };
-                                                        setProfile({ ...profile, stats: next });
-                                                    }}
-                                                />
-                                                <button
-                                                    type="button"
-                                                    className="admin-btn admin-btn--danger"
-                                                    onClick={() =>
-                                                        setPendingDelete(
-                                                            isConfirming ? null : { type: 'stat', id: idx }
-                                                        )
-                                                    }
-                                                    aria-label="Remove metric"
-                                                >
-                                                    <Trash2 size={14} />
-                                                </button>
-                                            </div>
+                                            <input
+                                                type="text"
+                                                className="admin-input admin-metric-pair__label"
+                                                placeholder="Total Organic Views"
+                                                aria-label={`Metric ${idx + 1} label`}
+                                                value={stat.label || ''}
+                                                onChange={(e) => {
+                                                    const next = [...profile.stats];
+                                                    next[idx] = { ...next[idx], label: e.target.value };
+                                                    setProfile({ ...profile, stats: next });
+                                                }}
+                                            />
+                                            <button
+                                                type="button"
+                                                className="admin-btn admin-btn--danger admin-icon-btn"
+                                                onClick={() =>
+                                                    setPendingDelete(
+                                                        isConfirming ? null : { type: 'stat', id: idx }
+                                                    )
+                                                }
+                                                aria-label="Remove metric"
+                                                title="Remove metric"
+                                            >
+                                                <Trash2 size={15} />
+                                            </button>
                                         </div>
 
                                         {isConfirming && (
@@ -1044,7 +1053,7 @@ export default function AdminPage() {
                                         ) : (
                                             <div className="admin-list-item__thumb" />
                                         )}
-                                        <div>
+                                        <div className="admin-list-item__body">
                                             <div className="admin-list-item__title">{item.title}</div>
                                             <div className="admin-list-item__meta">
                                                 {item.platform} &bull; {item.category} &bull; Order #{item.sort_order ?? 0}
@@ -1059,25 +1068,28 @@ export default function AdminPage() {
                                         >
                                             {item.status}
                                         </span>
-                                        <button
-                                            type="button"
-                                            className="admin-btn admin-btn--ghost"
-                                            onClick={() => setReelModal({ open: true, item })}
-                                        >
-                                            <Pencil size={14} /> Edit
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="admin-btn admin-btn--danger"
-                                            onClick={() =>
-                                                setPendingDelete(
-                                                    isConfirming ? null : { type: 'reel', id: item.id }
-                                                )
-                                            }
-                                            aria-label={`Delete ${item.title}`}
-                                        >
-                                            <Trash2 size={14} />
-                                        </button>
+                                        <div className="admin-item-actions__btns">
+                                            <button
+                                                type="button"
+                                                className="admin-btn admin-btn--ghost"
+                                                onClick={() => setReelModal({ open: true, item })}
+                                            >
+                                                <Pencil size={14} /> Edit
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="admin-btn admin-btn--danger admin-icon-btn"
+                                                onClick={() =>
+                                                    setPendingDelete(
+                                                        isConfirming ? null : { type: 'reel', id: item.id }
+                                                    )
+                                                }
+                                                aria-label={`Delete ${item.title}`}
+                                                title={`Delete ${item.title}`}
+                                            >
+                                                <Trash2 size={14} />
+                                            </button>
+                                        </div>
                                     </div>
 
                                     {isConfirming && (
@@ -1102,7 +1114,7 @@ export default function AdminPage() {
                 </div>
             )}
 
-            {/* TAB 3: BRAND COLLABORATIONS (MAX 3 FEEDBACK CARDS + MAX 5 FLOATING BUBBLES) */}
+            {/* TAB 3: BRAND COLLABORATIONS */}
             {activeTab === 'collaborations' && (
                 <>
                     {collabDraft && (
@@ -1322,11 +1334,11 @@ export default function AdminPage() {
 
                                     return (
                                         <div key={c.id} className="admin-list-item">
-                                            <div style={{ flex: 1, minWidth: 0 }}>
+                                            <div className="admin-list-item__body">
                                                 <div className="admin-list-item__title">
                                                     {c.brand_name}{' '}
                                                     {c.highlight_metric && (
-                                                        <span className="admin-pill" style={{ marginLeft: '0.45rem' }}>
+                                                        <span className="admin-pill" style={{ marginLeft: '0.4rem' }}>
                                                             {c.highlight_metric}
                                                         </span>
                                                     )}
@@ -1337,25 +1349,28 @@ export default function AdminPage() {
                                             </div>
 
                                             <div className="admin-item-actions">
-                                                <button
-                                                    type="button"
-                                                    className="admin-btn admin-btn--ghost"
-                                                    onClick={() => setCollabDraft({ ...c, feedback_type: 'card' })}
-                                                >
-                                                    <Pencil size={14} /> Edit
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    className="admin-btn admin-btn--danger"
-                                                    onClick={() =>
-                                                        setPendingDelete(
-                                                            isConfirming ? null : { type: 'collab', id: c.id }
-                                                        )
-                                                    }
-                                                    aria-label={`Delete ${c.brand_name}`}
-                                                >
-                                                    <Trash2 size={14} />
-                                                </button>
+                                                <span />
+                                                <div className="admin-item-actions__btns">
+                                                    <button
+                                                        type="button"
+                                                        className="admin-btn admin-btn--ghost"
+                                                        onClick={() => setCollabDraft({ ...c, feedback_type: 'card' })}
+                                                    >
+                                                        <Pencil size={14} /> Edit
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="admin-btn admin-btn--danger admin-icon-btn"
+                                                        onClick={() =>
+                                                            setPendingDelete(
+                                                                isConfirming ? null : { type: 'collab', id: c.id }
+                                                            )
+                                                        }
+                                                        aria-label={`Delete ${c.brand_name}`}
+                                                    >
+                                                        <Trash2 size={14} />
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             {isConfirming && (
@@ -1417,7 +1432,7 @@ export default function AdminPage() {
 
                                     return (
                                         <div key={b.id} className="admin-list-item">
-                                            <div style={{ flex: 1, minWidth: 0 }}>
+                                            <div className="admin-list-item__body">
                                                 <div className="admin-list-item__title">
                                                     “{b.testimonial_quote}”
                                                 </div>
@@ -1425,25 +1440,28 @@ export default function AdminPage() {
                                             </div>
 
                                             <div className="admin-item-actions">
-                                                <button
-                                                    type="button"
-                                                    className="admin-btn admin-btn--ghost"
-                                                    onClick={() => setCollabDraft({ ...b, feedback_type: 'bubble' })}
-                                                >
-                                                    <Pencil size={14} /> Edit
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    className="admin-btn admin-btn--danger"
-                                                    onClick={() =>
-                                                        setPendingDelete(
-                                                            isConfirming ? null : { type: 'collab', id: b.id }
-                                                        )
-                                                    }
-                                                    aria-label={`Delete ${b.brand_name} bubble`}
-                                                >
-                                                    <Trash2 size={14} />
-                                                </button>
+                                                <span />
+                                                <div className="admin-item-actions__btns">
+                                                    <button
+                                                        type="button"
+                                                        className="admin-btn admin-btn--ghost"
+                                                        onClick={() => setCollabDraft({ ...b, feedback_type: 'bubble' })}
+                                                    >
+                                                        <Pencil size={14} /> Edit
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="admin-btn admin-btn--danger admin-icon-btn"
+                                                        onClick={() =>
+                                                            setPendingDelete(
+                                                                isConfirming ? null : { type: 'collab', id: b.id }
+                                                            )
+                                                        }
+                                                        aria-label={`Delete ${b.brand_name} bubble`}
+                                                    >
+                                                        <Trash2 size={14} />
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             {isConfirming && (
@@ -1567,11 +1585,11 @@ export default function AdminPage() {
 
                             return (
                                 <div key={srv.id} className="admin-list-item">
-                                    <div>
+                                    <div className="admin-list-item__body">
                                         <div className="admin-list-item__title">
                                             {srv.title}{' '}
                                             {srv.badge && (
-                                                <span className="admin-pill" style={{ marginLeft: '0.45rem' }}>
+                                                <span className="admin-pill" style={{ marginLeft: '0.4rem' }}>
                                                     {srv.badge}
                                                 </span>
                                             )}
@@ -1580,32 +1598,35 @@ export default function AdminPage() {
                                     </div>
 
                                     <div className="admin-item-actions">
-                                        <button
-                                            type="button"
-                                            className="admin-btn admin-btn--ghost"
-                                            onClick={() =>
-                                                setServiceDraft({
-                                                    ...srv,
-                                                    deliverablesText: Array.isArray(srv.deliverables)
-                                                        ? srv.deliverables.join('\n')
-                                                        : '',
-                                                })
-                                            }
-                                        >
-                                            <Pencil size={14} /> Edit
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="admin-btn admin-btn--danger"
-                                            onClick={() =>
-                                                setPendingDelete(
-                                                    isConfirming ? null : { type: 'service', id: srv.id }
-                                                )
-                                            }
-                                            aria-label={`Delete ${srv.title}`}
-                                        >
-                                            <Trash2 size={14} />
-                                        </button>
+                                        <span />
+                                        <div className="admin-item-actions__btns">
+                                            <button
+                                                type="button"
+                                                className="admin-btn admin-btn--ghost"
+                                                onClick={() =>
+                                                    setServiceDraft({
+                                                        ...srv,
+                                                        deliverablesText: Array.isArray(srv.deliverables)
+                                                            ? srv.deliverables.join('\n')
+                                                            : '',
+                                                    })
+                                                }
+                                            >
+                                                <Pencil size={14} /> Edit
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="admin-btn admin-btn--danger admin-icon-btn"
+                                                onClick={() =>
+                                                    setPendingDelete(
+                                                        isConfirming ? null : { type: 'service', id: srv.id }
+                                                    )
+                                                }
+                                                aria-label={`Delete ${srv.title}`}
+                                            >
+                                                <Trash2 size={14} />
+                                            </button>
+                                        </div>
                                     </div>
 
                                     {isConfirming && (
