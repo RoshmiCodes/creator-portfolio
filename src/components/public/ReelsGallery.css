@@ -1,0 +1,207 @@
+/* src/components/public/ReelsGallery.css */
+.reels-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.reels-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.reels-header__eyebrow {
+  margin-bottom: 0.85rem;
+}
+
+.reels-header__sub {
+  max-width: 46ch;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+/* Category Filter Pills */
+.reels-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reels-filter-btn {
+  min-height: 36px;
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.52);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s var(--ease-silk);
+}
+
+.reels-filter-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.reels-filter-btn.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+  box-shadow: 0 8px 20px -6px rgba(183, 103, 106, 0.45);
+}
+
+/* Carousel Wrapper & Petite Desktop Arrows */
+.reels-carousel {
+  position: relative;
+}
+
+.reels-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--champagne-border);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-primary);
+  box-shadow: 0 8px 22px -6px rgba(56, 27, 29, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    transform 0.28s var(--ease-silk),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.reels-arrow--prev {
+  left: -14px;
+}
+
+.reels-arrow--next {
+  right: -14px;
+}
+
+.reels-arrow:hover:not(:disabled) {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--ink-on-accent);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.reels-arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.reels-arrow:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+/* Horizontal Scroll Track */
+.reels-track {
+  display: flex;
+  gap: 1.35rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  padding: 0.35rem 0.15rem 0.85rem;
+  cursor: grab;
+}
+
+.reels-track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.reels-track.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Desktop: 3 crisp vertical cards per view */
+.reels-slide {
+  flex: 0 0 calc((100% - 2.7rem) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Mobile Pagination Dots */
+.reels-dots {
+  display: none;
+}
+
+/* Tablet / Compact Laptop: 2 cards + slight peek */
+@media (max-width: 1024px) {
+  .reels-slide {
+    flex: 0 0 calc((100% - 1.35rem) / 2.15);
+  }
+}
+
+/* Mobile: Hide arrows, show 1 card + partial peek of the next card on the right */
+@media (max-width: 768px) {
+  .reels-arrow {
+    display: none;
+  }
+
+  .reels-track {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: clamp(1.15rem, 5vw, 1.75rem);
+    scroll-padding-inline: clamp(1.15rem, 5vw, 1.75rem);
+    gap: 0.9rem;
+    cursor: default;
+  }
+
+  .reels-slide {
+    flex: 0 0 min(76vw, 310px);
+  }
+
+  .reels-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.42rem;
+    margin-top: 1.1rem;
+  }
+
+  .reels-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: rgba(56, 27, 29, 0.2);
+    cursor: pointer;
+    transition:
+      width 0.3s var(--ease-silk),
+      background-color 0.25s ease;
+  }
+
+  .reels-dot.is-active {
+    width: 20px;
+    background: var(--accent-primary);
+  }
+}

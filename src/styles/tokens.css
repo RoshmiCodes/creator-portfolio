@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core Creator Palette */
+  --bg-canvas: #E7E5EB;
+  --bg-surface: #ECDBE3;
+  --accent-soft: #ECC7CE;
+  --accent-hover: #EAB6BC;
+  --accent-primary: #B7676A;
+  --accent-champagne: #E1B491;
+
+  /* Editorial Ink Hierarchy */
+  --ink-primary: #381B1D;
+  --ink-secondary: #5C373A;
+  --ink-muted: #7D585B;
+  --ink-on-accent: #FDF9FA;
+
+  /* Glassmorphism & Elevation */
+  --glass-bg: rgba(236, 219, 227, 0.68);
+  --glass-bg-strong: rgba(236, 219, 227, 0.88);
+  --glass-border: rgba(183, 103, 106, 0.24);
+  --champagne-border: rgba(225, 180, 145, 0.55);
+  --shadow-soft: 0 18px 44px -14px rgba(56, 27, 29, 0.12);
+  --shadow-elevated: 0 28px 64px -16px rgba(56, 27, 29, 0.2);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 9999px;
+  --container-max: 1240px;
+
+  /* Motion Curves */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}

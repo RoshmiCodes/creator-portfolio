@@ -1,0 +1,179 @@
+/* src/components/public/ServicesSection.css */
+.services-section {
+  position: relative;
+}
+
+.services-header {
+  max-width: 620px;
+  margin-bottom: 2.75rem;
+}
+
+.services-header__eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.services-header__sub {
+  margin-top: 0.75rem;
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 880px;
+  margin: 0 auto clamp(2.75rem, 5vw, 4rem);
+}
+
+.service-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 3vw, 2.25rem);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  transition:
+    transform 0.4s var(--ease-silk),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.4s var(--ease-silk);
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  background: var(--glass-bg-strong);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+.service-card--highlighted {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(236, 199, 206, 0.62) 100%
+  );
+  border-color: var(--champagne-border);
+}
+
+.service-card__badge {
+  align-self: flex-start;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: var(--ink-on-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.service-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+  margin-bottom: 0.5rem;
+}
+
+.service-card__subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.35rem;
+}
+
+.service-card__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.service-card__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.service-card__check {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(183, 103, 106, 0.16);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-card__cta {
+  width: 100%;
+}
+
+/* 3-Step Creative Workflow Strip */
+.process-strip {
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(
+    135deg,
+    rgba(236, 219, 227, 0.78),
+    rgba(225, 180, 145, 0.3)
+  );
+  border: 1px solid var(--champagne-border);
+}
+
+.process-strip__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 1.25rem;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.process-step__num {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.process-step__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.process-step__desc {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}

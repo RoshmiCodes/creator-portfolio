@@ -1,0 +1,407 @@
+/* src/components/public/CollaborationsSection.css */
+.collab-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.collab-header {
+  max-width: 620px;
+  margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.collab-header__eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.collab-header__sub {
+  margin-top: 0.75rem;
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+}
+
+/* Split Layout: Desktop = Left Cards (Max 3) + Right Floating Bubbles (Max 5) */
+.collab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(1.35rem, 3vw, 2.35rem);
+  align-items: stretch;
+}
+
+.collab-split--single {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+
+/* Left Column: Stacked Testimonial & Result Cards (Max 3) */
+.collab-cards-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.15rem, 2.2vw, 1.65rem);
+}
+
+.collab-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3vw, 2.15rem);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(236, 219, 227, 0.75) 100%
+  );
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition:
+    transform 0.4s var(--ease-silk),
+    border-color 0.3s ease,
+    box-shadow 0.4s var(--ease-silk);
+}
+
+/* Subtle champagne sheen on hover */
+.collab-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(225, 180, 145, 0.25) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.75s var(--ease-silk);
+  pointer-events: none;
+}
+
+.collab-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+.collab-card:hover::before {
+  transform: translateX(100%);
+}
+
+.collab-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.collab-card__metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-champagne);
+  color: var(--ink-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.collab-card__campaign {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.collab-card__quote-wrap {
+  position: relative;
+}
+
+.collab-card__quote-icon {
+  color: var(--accent-hover);
+  margin-bottom: 0.5rem;
+}
+
+.collab-card__quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.42rem);
+  font-style: italic;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.collab-card__footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.collab-card__brand {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+}
+
+.collab-card__role {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Right Column: Frosted-Glass Floating Comment Bubbles Stage (Max 5) */
+.collab-bubbles-col {
+  display: flex;
+}
+
+.collab-bubbles-stage {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background:
+    radial-gradient(circle at 20% 22%, rgba(234, 182, 188, 0.42), transparent 52%),
+    radial-gradient(circle at 80% 76%, rgba(225, 180, 145, 0.38), transparent 54%),
+    radial-gradient(circle at 52% 45%, rgba(255, 255, 255, 0.55), transparent 62%),
+    rgba(255, 255, 255, 0.32);
+  box-shadow: var(--shadow-soft);
+}
+
+.collab-bubbles-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.collab-bubbles-orb--1 {
+  width: 155px;
+  height: 155px;
+  top: 12%;
+  left: 10%;
+  background: rgba(183, 103, 106, 0.28);
+}
+
+.collab-bubbles-orb--2 {
+  width: 175px;
+  height: 175px;
+  bottom: 10%;
+  right: 8%;
+  background: rgba(225, 180, 145, 0.42);
+}
+
+.collab-bubbles-badge {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--glass-border);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.collab-bubbles-field {
+  position: absolute;
+  inset: 3.15rem 0.85rem 0.85rem;
+}
+
+/* Frosted-Glass Floating Bubble */
+.collab-bubble {
+  position: absolute;
+  max-width: min(235px, 66%);
+  padding: 0.85rem 1.15rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 248, 250, 0.42) 100%
+  );
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 14px 32px -10px rgba(56, 27, 29, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  will-change: transform, opacity;
+  cursor: default;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.collab-bubble:hover {
+  animation-play-state: paused !important;
+  z-index: 6;
+  border-color: var(--accent-primary);
+  box-shadow:
+    0 18px 38px -10px rgba(56, 27, 29, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.collab-bubble__quote {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.collab-bubble__brand {
+  display: block;
+  margin-top: 0.34rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+/* 5 Staggered Organic Slots + Smooth Entrance / Drift / Exit Loops */
+.collab-bubble--slot-0 {
+  top: 3%;
+  left: 4%;
+  animation: collabBubbleDriftA 13.5s ease-in-out infinite;
+}
+
+.collab-bubble--slot-1 {
+  top: 11%;
+  right: 4%;
+  animation: collabBubbleDriftB 14.8s ease-in-out -3.1s infinite;
+}
+
+.collab-bubble--slot-2 {
+  top: 41%;
+  left: 22%;
+  animation: collabBubbleDriftC 14s ease-in-out -6.4s infinite;
+}
+
+.collab-bubble--slot-3 {
+  bottom: 7%;
+  left: 5%;
+  animation: collabBubbleDriftB 15.2s ease-in-out -9.2s infinite;
+}
+
+.collab-bubble--slot-4 {
+  bottom: 4%;
+  right: 5%;
+  animation: collabBubbleDriftA 14.2s ease-in-out -11.8s infinite;
+}
+
+@keyframes collabBubbleDriftA {
+  0% {
+    opacity: 0;
+    transform: translate3d(-10px, 16px, 0) scale(0.93);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(9px, -11px, 0) scale(1.015);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(-5px, -20px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -30px, 0) scale(0.94);
+  }
+}
+
+@keyframes collabBubbleDriftB {
+  0% {
+    opacity: 0;
+    transform: translate3d(12px, 15px, 0) scale(0.93);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(-10px, -10px, 0) scale(1.015);
+  }
+  83% {
+    opacity: 1;
+    transform: translate3d(6px, -19px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-8px, -29px, 0) scale(0.94);
+  }
+}
+
+@keyframes collabBubbleDriftC {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, 18px, 0) scale(0.93);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-8px, -12px, 0) scale(1.02);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(8px, -21px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0px, -31px, 0) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collab-bubble {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Mobile & Small Screens: Floating Bubbles on TOP, Feedback Cards at the BOTTOM */
+@media (max-width: 900px) {
+  .collab-split {
+    grid-template-columns: 1fr;
+  }
+
+  .collab-bubbles-col {
+    order: -1;
+  }
+
+  .collab-bubbles-stage {
+    min-height: 340px;
+  }
+
+  .collab-bubble {
+    max-width: min(210px, 68%);
+    padding: 0.72rem 0.95rem;
+  }
+
+  .collab-bubble__quote {
+    font-size: 0.94rem;
+  }
+
+  .collab-bubble--slot-2 {
+    left: 15%;
+  }
+}

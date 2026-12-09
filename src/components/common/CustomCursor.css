@@ -1,0 +1,70 @@
+/* src/components/common/CustomCursor.css */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: var(--ink-on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    width 0.32s var(--ease-silk),
+    height 0.32s var(--ease-silk),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.22s ease;
+  border: 1px solid transparent;
+  will-change: transform, width, height;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-interactive {
+  width: 38px;
+  height: 38px;
+  background: rgba(183, 103, 106, 0.22);
+  border-color: var(--accent-primary);
+  backdrop-filter: blur(6px);
+}
+
+.custom-cursor.has-label {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  background: rgba(56, 27, 29, 0.88);
+  border-color: var(--accent-champagne);
+  color: var(--accent-champagne);
+  box-shadow: 0 10px 25px rgba(56, 27, 29, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.custom-cursor__label {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.custom-cursor.has-label .custom-cursor__label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}

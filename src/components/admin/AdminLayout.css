@@ -1,0 +1,126 @@
+/* src/components/admin/AdminLayout.css */
+.admin-shell {
+  min-height: 100svh;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  padding-bottom: 4rem;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--champagne-border);
+}
+
+.admin-topbar__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-brand__title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.admin-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--champagne-border);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.admin-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.admin-nav-wrap {
+  max-width: 1180px;
+  margin: 1.5rem auto 0;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.45rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid var(--champagne-border);
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.admin-tab:hover {
+  color: var(--ink-primary);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.admin-tab.is-active {
+  background: var(--accent-primary);
+  color: var(--ink-on-accent);
+  box-shadow: 0 8px 20px -6px rgba(183, 103, 106, 0.45);
+}
+
+.admin-tab__badge {
+  padding: 0.1rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: var(--accent-champagne);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.admin-tab.is-active .admin-tab__badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.admin-main {
+  max-width: 1180px;
+  margin: 1.5rem auto 0;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
